@@ -1,0 +1,741 @@
+<!doctype html>
+<html lang="kk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BirLink — бір мақсат, бес рөл: мектепке арналған ҰБТ платформасы</title>
+<meta name="description" content="BirLink оқушыны, ата-ананы, мұғалімді, мектеп әкімшісін және SMM маманын бір платформада біріктіреді: тест, үй жұмысы, кесте, мақсат, жаңалық және талдау бір жерде.">
+<meta property="og:title" content="BirLink — бір мақсат, бес рөл">
+<meta property="og:description" content="Тест, үй жұмысы, кесте, мақсат, жаңалық және талдау бір платформада.">
+<meta property="og:image" content="assets/og.jpg">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#080CDF">
+<link rel="icon" href="assets/mark.png">
+<link rel="preload" href="assets/fonts/golos-text-cyrillic-var.woff2" as="font" type="font/woff2" crossorigin>
+<script>document.documentElement.className = 'js';</script>
+<style>
+@font-face{font-family:'Golos Text';font-style:normal;font-weight:400 900;font-display:swap;src:url(assets/fonts/golos-text-cyrillic-ext-var.woff2) format('woff2');unicode-range:U+0460-052F,U+1C80-1C8A,U+20B4,U+2DE0-2DFF,U+A640-A69F,U+FE2E-FE2F}
+@font-face{font-family:'Golos Text';font-style:normal;font-weight:400 900;font-display:swap;src:url(assets/fonts/golos-text-cyrillic-var.woff2) format('woff2');unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:'Golos Text';font-style:normal;font-weight:400 900;font-display:swap;src:url(assets/fonts/golos-text-latin-ext-var.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Golos Text';font-style:normal;font-weight:400 900;font-display:swap;src:url(assets/fonts/golos-text-latin-var.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+
+:root{
+  --blue:#080CDF; --blue-deep:#041492; --blue-soft:#F2F4FE; --lilac:#EEEDFB;
+  --ink:#172033; --muted:#5B6474; --line:#E3E5EB; --gold:#F5C518; --white:#fff;
+  --wrap:1120px; --gap:clamp(20px,4vw,40px);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;font-family:'Golos Text',system-ui,-apple-system,'Segoe UI',sans-serif;color:var(--ink);background:var(--white);font-size:17px;line-height:1.55}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--blue)}
+h1,h2,h3,h4,p,ul,ol,figure,table{margin:0;padding:0}
+ul,ol{list-style:none}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px;border-radius:6px}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 var(--gap)}
+.skip{position:absolute;left:-999px;top:8px;background:var(--white);padding:10px 14px;border-radius:10px;z-index:99}
+.skip:focus{left:8px}
+
+/* Top bar */
+.top{position:sticky;top:0;z-index:20;background:var(--blue);color:var(--white)}
+.top-in{display:flex;align-items:center;gap:16px;min-height:64px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:21px;letter-spacing:-.01em;color:var(--white);text-decoration:none}
+.brand img{width:36px;height:36px;border-radius:9px;background:var(--white)}
+.top nav{display:none;margin-left:auto}
+.top nav a{color:rgba(255,255,255,.86);text-decoration:none;font-size:15px;padding:8px 10px;border-radius:10px}
+.top nav a:hover{color:var(--white);background:rgba(255,255,255,.12)}
+.lang{margin-left:auto;display:flex;border:1.5px solid rgba(255,255,255,.5);border-radius:999px;padding:2px}
+.lang button{font:inherit;font-size:14px;font-weight:600;color:var(--white);background:none;border:0;border-radius:999px;padding:6px 12px;cursor:pointer}
+.lang button[aria-pressed="true"]{background:var(--white);color:var(--blue)}
+@media (min-width:1000px){.top nav{display:flex;gap:2px}.lang{margin-left:8px}}
+
+/* Buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;font:inherit;font-weight:600;font-size:16px;text-decoration:none;border-radius:999px;padding:14px 24px;border:2px solid transparent;cursor:pointer;min-height:52px}
+.btn-gold{background:var(--gold);color:var(--ink)}
+.btn-gold:hover{background:#FCCA21}
+.btn-ghost{border-color:rgba(255,255,255,.6);color:var(--white)}
+.btn-ghost:hover{background:rgba(255,255,255,.12)}
+
+/* Sections */
+section{padding:clamp(56px,8vw,96px) 0;scroll-margin-top:56px}
+h2{font-size:clamp(1.75rem,3.6vw,2.6rem);line-height:1.12;font-weight:700;letter-spacing:-.02em;max-width:22ch}
+.lead{color:var(--muted);font-size:1.1rem;max-width:60ch;margin-top:14px}
+.soon{display:inline-block;font-size:12px;font-weight:600;line-height:1.5;background:var(--lilac);color:#4338A8;border-radius:999px;padding:1px 9px;margin-left:6px;vertical-align:middle;white-space:nowrap}
+
+/* Hero: five roles converge on one goal */
+.hero{padding:clamp(40px,6vw,72px) 0 0;color:var(--white);text-align:center;background:linear-gradient(var(--blue) 0,var(--blue-deep) calc(100% - 110px),var(--white) calc(100% - 110px))}
+.hero h1{font-size:clamp(2.5rem,7.4vw,5rem);line-height:1;font-weight:800;letter-spacing:-.035em}
+.hero .sub{max-width:58ch;margin:20px auto 0;font-size:clamp(1.05rem,1.6vw,1.2rem);color:rgba(255,255,255,.9)}
+.cta{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:28px}
+.hub{max-width:860px;margin:clamp(36px,5vw,56px) auto 0}
+.roles{display:grid;grid-template-columns:repeat(5,1fr)}
+.role{font:inherit;color:var(--white);background:none;border:0;padding:4px 0;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:8px;font-size:13px;font-weight:500;line-height:1.2}
+.role .ic{width:52px;height:52px;border-radius:50%;border:2px solid rgba(255,255,255,.5);display:grid;place-items:center;transition:background .2s,color .2s,border-color .2s,transform .2s}
+.role svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.role:hover .ic{border-color:var(--white)}
+.role[aria-selected="true"]{font-weight:700}
+.role[aria-selected="true"] .ic{background:var(--gold);border-color:var(--gold);color:var(--ink);transform:scale(1.08)}
+.links{display:block;width:100%;height:84px;margin-top:6px;overflow:visible}
+.links .ln{fill:none;stroke:rgba(255,255,255,.34);stroke-width:2}
+.links .ln.on{stroke:var(--gold);stroke-width:3}
+.links .dot{fill:var(--gold)}
+.goal{display:inline-flex;align-items:center;gap:10px;background:var(--gold);color:var(--ink);font-weight:700;font-size:clamp(.98rem,1.6vw,1.15rem);line-height:1.25;padding:12px 22px;border-radius:999px;text-align:left}
+.goal svg{flex:none;width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+.goal.hit{animation:hit .4s ease}
+@keyframes hit{50%{transform:scale(1.06)}}
+.js .links{clip-path:inset(0 0 100% 0)}
+.js .goal{opacity:0;transform:translateY(-8px) scale(.94)}
+.js .hub.in .links{clip-path:inset(0);transition:clip-path .9s ease-out .15s}
+.js .hub.in .goal{opacity:1;transform:none;transition:opacity .35s ease .95s,transform .35s ease .95s}
+@media (min-width:700px){.role{font-size:15px}.role .ic{width:64px;height:64px}.role svg{width:28px;height:28px}.links{height:116px}}
+
+.panel{margin-top:26px;background:var(--white);color:var(--ink);border-radius:24px;box-shadow:0 24px 60px rgba(4,20,146,.2);padding:clamp(20px,3vw,36px);text-align:left;display:grid;gap:24px;align-items:center}
+.panel[hidden]{display:none}
+.panel h3{font-size:clamp(1.5rem,2.6vw,2rem);font-weight:700;letter-spacing:-.02em;line-height:1.1}
+.panel .does{margin-top:10px;font-size:1.1rem}
+.ticks{margin-top:16px;display:grid;gap:8px}
+.ticks li{position:relative;padding-left:28px}
+.ticks li::before{content:"";position:absolute;left:4px;top:.42em;width:12px;height:7px;border-left:2.5px solid var(--blue);border-bottom:2.5px solid var(--blue);transform:rotate(-45deg)}
+.panel .feat{margin-top:18px;padding:12px 16px;background:var(--blue-soft);border-radius:12px;font-size:.96rem}
+.shot{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#F8F8FD}
+.shot img{width:100%}
+.panel.show{animation:fade .28s ease}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}}
+@media (min-width:900px){.panel{grid-template-columns:5fr 7fr;gap:36px}.panel.solo{grid-template-columns:1fr}.panel.solo>div{max-width:62ch}}
+
+/* Problem */
+.pains{margin-top:36px;display:grid;gap:0}
+.pains li{padding:22px 0;border-top:1px solid var(--line)}
+.pains h3{font-size:1.25rem;font-weight:700}
+.pains p{color:var(--muted);margin-top:6px;max-width:58ch}
+@media (min-width:900px){.pains{grid-template-columns:repeat(3,1fr);gap:36px}.pains li{border-top:3px solid var(--ink);padding-top:18px}}
+.unite{margin-top:clamp(36px,5vw,56px);background:var(--lilac);border-radius:24px;padding:clamp(22px,3.4vw,40px)}
+.unite h3{font-size:clamp(1.35rem,2.4vw,1.8rem);font-weight:700;letter-spacing:-.015em}
+.swap{width:100%;border-collapse:collapse;margin-top:18px}
+.swap th{text-align:left;font-size:14px;font-weight:600;color:var(--muted);padding:0 12px 8px 0}
+.swap td{padding:12px 12px 12px 0;border-top:1px solid rgba(23,32,51,.12);vertical-align:top;width:50%}
+.swap td:first-child{color:var(--muted)}
+.swap td:last-child{font-weight:600}
+
+/* Student */
+.stu{background:var(--blue-soft)}
+.stu-grid{margin-top:36px;display:grid;gap:32px;align-items:start}
+.why-in{display:grid;gap:0}
+.why-in li{padding:16px 0;border-top:1px solid rgba(23,32,51,.12)}
+.why-in h3{font-size:1.12rem;font-weight:700}
+.why-in p{color:var(--muted);margin-top:4px}
+.phone{max-width:280px;margin:0 auto;border-radius:28px;overflow:hidden;border:6px solid var(--ink);background:var(--white)}
+.shots{margin-top:36px;display:grid;gap:24px}
+figcaption{font-size:14px;color:var(--muted);margin-top:10px}
+@media (min-width:900px){.stu-grid{grid-template-columns:7fr 4fr;gap:56px}.shots{grid-template-columns:1fr 1fr}}
+
+/* Function map: role tabs, module tiles with drawn icons, functions pop in one by one */
+.fmap{margin-top:32px}
+.fm-tabs{display:flex;flex-wrap:wrap;gap:8px}
+.fm-tab{font:inherit;font-size:15px;font-weight:600;color:var(--ink);background:var(--white);border:1.5px solid var(--line);border-radius:999px;padding:9px 16px 9px 12px;cursor:pointer;display:inline-flex;align-items:center;gap:8px;min-height:44px}
+.fm-tab svg,.mod-ic svg{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.fm-tab svg{width:22px;height:22px}
+.fm-tab:hover{border-color:var(--blue)}
+.fm-tab[aria-selected="true"]{background:var(--blue);border-color:var(--blue);color:var(--white)}
+.fm-panel{margin-top:20px;display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));align-items:start}
+.fm-panel[hidden]{display:none}
+.mod{border:1px solid var(--line);border-radius:20px;padding:20px;background:var(--white)}
+.mod.later{border-style:dashed;background:#FBFBFE}
+.mod-head{display:flex;align-items:center;gap:12px}
+.mod-ic{flex:none;width:48px;height:48px;border-radius:14px;background:var(--blue-soft);color:var(--blue);display:grid;place-items:center;transition:background .2s,color .2s}
+.mod-ic svg{width:26px;height:26px}
+.mod:hover .mod-ic{background:var(--blue);color:var(--white)}
+.mod h3{font-size:1.15rem;font-weight:700;line-height:1.25}
+.chips{margin-top:14px;display:flex;flex-wrap:wrap;gap:6px}
+.chips li{background:var(--blue-soft);border-radius:10px;padding:6px 10px;font-size:.93rem;line-height:1.3}
+.chips li:nth-child(2){--n:1}.chips li:nth-child(3){--n:2}.chips li:nth-child(4){--n:3}.chips li:nth-child(5){--n:4}.chips li:nth-child(6){--n:5}.chips li:nth-child(7){--n:6}
+.js .fm-panel:not(.play) .mod{opacity:0}
+.play .mod{animation:rise .45s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(var(--m,0)*80ms)}
+.play .mod-ic svg *{stroke-dasharray:100;animation:drawi .9s ease-out both;animation-delay:calc(var(--m,0)*80ms + 120ms)}
+.play .chips li{animation:pop .3s ease-out both;animation-delay:calc(var(--m,0)*80ms + 260ms + var(--n,0)*55ms)}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}}
+@keyframes drawi{from{stroke-dashoffset:100}to{stroke-dashoffset:0}}
+@keyframes pop{from{opacity:0;transform:scale(.85)}}
+.note{color:var(--muted);font-size:.95rem;margin-top:16px;max-width:64ch}
+
+/* Why us */
+.usp{margin-top:36px;display:grid;gap:0 48px}
+.usp li{padding:20px 0;border-top:1px solid var(--line)}
+.usp h3{font-size:1.2rem;font-weight:700}
+.usp p{color:var(--muted);margin-top:6px}
+@media (min-width:800px){.usp{grid-template-columns:1fr 1fr}}
+.wide{margin-top:36px}
+
+/* Pricing */
+.price{background:var(--blue-soft)}
+.plans{width:100%;border-collapse:collapse;margin-top:28px;background:var(--white);border-radius:18px;overflow:hidden}
+.plans th,.plans td{text-align:left;padding:18px clamp(14px,2.4vw,28px);border-bottom:1px solid var(--line)}
+.plans thead th{font-size:14px;font-weight:600;color:var(--muted)}
+.plans tbody tr:last-child td,.plans tbody tr:last-child th{border-bottom:0}
+.plans tbody th{font-size:1.15rem;font-weight:700}
+.plans td.sum{font-size:1.15rem;font-weight:700;color:var(--blue);white-space:nowrap}
+
+/* Start */
+.steps{margin-top:32px;display:grid;gap:24px;counter-reset:s}
+.steps li{counter-increment:s;padding-top:16px;border-top:3px solid var(--blue)}
+.steps li::before{content:counter(s);display:block;font-size:2.2rem;font-weight:800;color:var(--blue);line-height:1}
+.steps h3{font-size:1.2rem;font-weight:700;margin-top:10px}
+.steps p{color:var(--muted);margin-top:6px}
+@media (min-width:800px){.steps{grid-template-columns:repeat(3,1fr);gap:36px}}
+
+/* FAQ */
+.faq{margin-top:20px;max-width:820px}
+.faq details{border-bottom:1px solid var(--line)}
+.faq summary{cursor:pointer;list-style:none;padding:20px 40px 20px 0;font-weight:600;font-size:1.1rem;position:relative}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";position:absolute;right:6px;top:14px;font-size:1.7rem;font-weight:400;color:var(--blue)}
+.faq details[open] summary::after{content:"−"}
+.faq p{padding:0 0 22px;color:var(--muted);max-width:64ch}
+
+/* Contact */
+.coop{background:var(--blue);color:var(--white)}
+.coop .lead{color:rgba(255,255,255,.88)}
+.reach{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.contacts{margin-top:32px;display:grid;gap:10px}
+.contacts a{color:var(--white);font-weight:600}
+.contacts span{display:inline-block;min-width:104px;margin-right:8px;color:rgba(255,255,255,.75)}
+.coop .aside{margin-top:28px;font-size:.95rem;color:rgba(255,255,255,.8)}
+
+footer{padding:32px 0 44px;color:var(--muted);font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
+
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .js .links,.js .hub.in .links{clip-path:none;transition:none}
+  .js .goal,.js .hub.in .goal{opacity:1;transform:none;transition:none}
+  .panel.show,.goal.hit{animation:none}
+  .js .fm-panel:not(.play) .mod{opacity:1}
+  .play .mod,.play .mod-ic svg *,.play .chips li{animation:none}
+  .mod-ic{transition:none}
+  .role .ic{transition:none}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main" data-i18n="skip">Мазмұнға өту</a>
+
+<header class="top">
+  <div class="wrap top-in">
+    <a class="brand" href="#top"><img src="assets/mark.png" alt="" width="36" height="36">BirLink</a>
+    <nav aria-label="Бөлімдер">
+      <a href="#problem" data-i18n="nav.problem">Мәселе</a>
+      <a href="#student" data-i18n="nav.student">Оқушыға</a>
+      <a href="#functions" data-i18n="nav.functions">Функциялар</a>
+      <a href="#why" data-i18n="nav.why">Неге біз</a>
+      <a href="#pricing" data-i18n="nav.pricing">Баға</a>
+      <a href="#contact" data-i18n="nav.contact">Байланыс</a>
+    </nav>
+    <div class="lang" role="group" aria-label="Тіл / Язык">
+      <button type="button" data-lang="kk" aria-pressed="true">Қаз</button>
+      <button type="button" data-lang="ru" aria-pressed="false">Рус</button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+<section class="hero" id="top">
+  <div class="wrap">
+    <h1 data-i18n="hero.h1">Бір мақсат, бес рөл</h1>
+    <p class="sub" data-i18n="hero.sub">BirLink оқушыны, ата-ананы, мұғалімді, мектеп әкімшісін және SMM маманын бір платформада біріктіреді. Бәрі бір нәтижеге жұмыс істейді: оқушы ҰБТ-дан жоғары балл алады.</p>
+    <div class="cta">
+      <a class="btn btn-gold" href="#contact" data-i18n="hero.cta1">Платформаны көрсетуді сұрау</a>
+      <a class="btn btn-ghost" href="#functions" data-i18n="hero.cta2">Функцияларды көру</a>
+    </div>
+
+    <div class="hub" id="hub">
+      <div class="roles" role="tablist" aria-label="Рөлдер">
+        <button class="role" role="tab" type="button" id="tab-student" aria-controls="panel-student" aria-selected="true">
+          <span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 9l10-5 10 5-10 5-10-5z"/><path d="M6 11.5V16c0 1.2 2.7 2.5 6 2.5s6-1.3 6-2.5v-4.5"/><path d="M22 9v5"/></svg></span>
+          <span data-i18n="r.student">Оқушы</span>
+        </button>
+        <button class="role" role="tab" type="button" id="tab-parent" aria-controls="panel-parent" aria-selected="false" tabindex="-1">
+          <span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="7" r="3"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><circle cx="17.5" cy="10" r="2"/><path d="M16.5 14.2c2.6 0 4.5 2 4.5 4.8"/></svg></span>
+          <span data-i18n="r.parent">Ата-ана</span>
+        </button>
+        <button class="role" role="tab" type="button" id="tab-teacher" aria-controls="panel-teacher" aria-selected="false" tabindex="-1">
+          <span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M12 16v4M8 20h8M7 9h6M7 12h4"/></svg></span>
+          <span data-i18n="r.teacher">Мұғалім</span>
+        </button>
+        <button class="role" role="tab" type="button" id="tab-admin" aria-controls="panel-admin" aria-selected="false" tabindex="-1">
+          <span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg></span>
+          <span data-i18n="r.admin">Әкімші</span>
+        </button>
+        <button class="role" role="tab" type="button" id="tab-smm" aria-controls="panel-smm" aria-selected="false" tabindex="-1">
+          <span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10v4h3l7 4V6l-7 4H4z"/><path d="M17.5 9a4 4 0 010 6"/><path d="M7 14l1 5h2"/></svg></span>
+          <span>SMM</span>
+        </button>
+      </div>
+      <svg class="links" aria-hidden="true"></svg>
+      <p class="goal" id="goal">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.2" fill="currentColor"/></svg>
+        <span data-i18n="goal">Оқушының ҰБТ-дағы жоғары балы</span>
+      </p>
+    </div>
+
+    <article class="panel" role="tabpanel" id="panel-student" aria-labelledby="tab-student" tabindex="0">
+      <div>
+        <h3 data-i18n="r.student">Оқушы</h3>
+        <p class="does" data-i18n="p.student.does">Мақсат қояды, тест тапсырады, қатесін түзейді. Дайындықтың бәрі бір жерде.</p>
+        <ul class="ticks" data-i18n-list="p.student.ticks"><li>Weekly және Monthly тесттер ҰБТ форматында</li><li>Пән мен тақырып бойынша жаттығу, қателермен жұмыс</li><li>Үй жұмысы, кесте және емтиханға дейінгі кері санақ</li><li>Рейтинг, Coins және күнделікті жоспар</li></ul>
+        <p class="feat" data-i18n="p.student.feat">Ерекшелігі: оқушы сабақтан кейін де өзі кіреді, себебі мұнда оның жеке мақсаты мен прогресі тұр.</p>
+      </div>
+      <figure class="shot"><img src="assets/student-home.webp" width="1600" height="1000" alt="Оқушының басты беті" data-i18n-alt="alt.student"></figure>
+    </article>
+
+    <article class="panel solo" role="tabpanel" id="panel-parent" aria-labelledby="tab-parent" tabindex="0" hidden>
+      <div>
+        <h3 data-i18n="r.parent">Ата-ана</h3>
+        <p class="does" data-i18n="p.parent.does">Баласының нәтижесін мұғалімге қоңырау шалмай-ақ біледі.</p>
+        <ul class="ticks" data-i18n-list="p.parent.ticks"><li>Баланың соңғы нәтижесі мен динамикасы</li><li>Сыныптағы орны</li><li>Үй жұмысы мен мектеп оқиғалары</li></ul>
+        <p class="feat" data-i18n="p.parent.feat">Ерекшелігі: мектеп берген код арқылы балаға қосылады. Кабинет мобильді қосымшада 2027 жылғы ақпанда ашылады.</p>
+      </div>
+    </article>
+
+    <article class="panel" role="tabpanel" id="panel-teacher" aria-labelledby="tab-teacher" tabindex="0" hidden>
+      <div>
+        <h3 data-i18n="r.teacher">Мұғалім</h3>
+        <p class="does" data-i18n="p.teacher.does">Тестті минуттарда жасайды және кімге қандай көмек керегін көреді.</p>
+        <ul class="ticks" data-i18n-list="p.teacher.ticks"><li>Word файлынан тест: 2 сағаттың орнына 7 минут</li><li>Үй жұмысын беру, материал тіркеу, дедлайн қою</li><li>Сынып, пән және әлсіз тақырып бойынша талдау</li><li>Прокторинг және рейтингтер</li></ul>
+        <p class="feat" data-i18n="p.teacher.feat">Ерекшелігі: тексеруге уақыт кетпейді, нәтиже тест біткен сәтте дайын.</p>
+      </div>
+      <figure class="shot"><img src="assets/teacher-home.webp" width="1600" height="1000" loading="lazy" alt="Мұғалімнің басты беті" data-i18n-alt="alt.teacher"></figure>
+    </article>
+
+    <article class="panel" role="tabpanel" id="panel-admin" aria-labelledby="tab-admin" tabindex="0" hidden>
+      <div>
+        <h3 data-i18n="r.admin.full">Мектеп әкімшісі</h3>
+        <p class="does" data-i18n="p.admin.does">Мектептегі бүкіл дайындықты бір экраннан басқарады.</p>
+        <ul class="ticks" data-i18n-list="p.admin.ticks"><li>Оқушылар мен рөлдер, тізімді Excel-ден импорттау</li><li>Сыныптар мен пәндер бойынша жалпы талдау</li><li>Тесттерге қолжетімділікті бақылау</li><li>Модульдерді қосу және өшіру</li></ul>
+        <p class="feat" data-i18n="p.admin.feat">Ерекшелігі: логиндер бір батырмамен басып шығарылады, оқушылар өздері тіркелмейді.</p>
+      </div>
+      <figure class="shot"><img src="assets/admin-students.webp" width="1600" height="533" loading="lazy" alt="Әкімшінің оқушылар тізімі" data-i18n-alt="alt.admin"></figure>
+    </article>
+
+    <article class="panel" role="tabpanel" id="panel-smm" aria-labelledby="tab-smm" tabindex="0" hidden>
+      <div>
+        <h3 data-i18n="r.smm.full">SMM маманы</h3>
+        <p class="does" data-i18n="p.smm.does">Оқушыны мектеп пен ЖОО жаңалықтарынан хабардар етіп отырады.</p>
+        <ul class="ticks" data-i18n-list="p.smm.ticks"><li>Мектеп жаңалықтары мен оқиғалары</li><li>ЖОО және гранттар туралы жаңалықтар</li><li>Жаңалық оқушының басты бетінде бірден көрінеді</li></ul>
+        <p class="feat" data-i18n="p.smm.feat">Ерекшелігі: жаңалық чатта жоғалмайды, әр оқушыға жетеді.</p>
+      </div>
+      <figure class="shot"><img src="assets/smm-feed.webp" width="1600" height="730" loading="lazy" alt="Оқушы көретін жаңалықтар лентасы" data-i18n-alt="alt.smm"></figure>
+    </article>
+  </div>
+</section>
+
+<section id="problem">
+  <div class="wrap">
+    <h2 data-i18n="pr.h2">Дайындық неге нәтиже бермей жатыр</h2>
+    <p class="lead" data-i18n="pr.lead">ҰБТ тапсырғандардың 24%-ы шекті балдан өтпеді, орташа балл 140-тан 69. Себебі тек білімде емес.</p>
+    <ul class="pains">
+      <li><h3 data-i18n="pr1.t">Мақсат жоқ</h3><p data-i18n="pr1.d">Оқушы қай ЖОО-ға түскісі келетінін және оған қанша балл керегін білмейді. Мақсатсыз оқуға ынта тез сөнеді.</p></li>
+      <li><h3 data-i18n="pr2.t">Назар шашыраңқы</h3><p data-i18n="pr2.d">Тест бір сайтта, үй жұмысы мессенджерде, кесте қағазда, жаңалық әлеуметтік желіде. Оқушы алдымен нені қайдан табарын іздейді, содан кейін ғана оқиды.</p></li>
+      <li><h3 data-i18n="pr3.t">Байланыс үзілген</h3><p data-i18n="pr3.d">Мұғалім бір тестті 2 сағат тексереді, ата-ана нәтижені кеш біледі, әкімші жалпы көріністі көрмейді. Әркім өз бөлігін ғана көреді.</p></li>
+    </ul>
+
+    <div class="unite">
+      <h3 data-i18n="un.h3">BirLink бәрін бір платформаға жинады</h3>
+      <table class="swap">
+        <thead><tr><th scope="col" data-i18n="un.before">Бұрын</th><th scope="col" data-i18n="un.after">BirLink-те</th></tr></thead>
+        <tbody>
+          <tr><td data-i18n="un1.a">ҰБТ тесттеріне арналған бөлек сайттар</td><td data-i18n="un1.b">Weekly, Monthly тесттер және жаттығу</td></tr>
+          <tr><td data-i18n="un2.a">Мессенджердегі үй жұмысы</td><td data-i18n="un2.b">Дедлайны мен материалы бар тапсырмалар</td></tr>
+          <tr><td data-i18n="un3.a">Қағаздағы кесте</td><td data-i18n="un3.b">Апталық сабақ кестесі</td></tr>
+          <tr><td data-i18n="un4.a">Әлеуметтік желідегі жаңалық</td><td data-i18n="un4.b">Мектеп, ЖОО және гранттар жаңалығы бір тақтада</td></tr>
+          <tr><td data-i18n="un5.a">Мұғалімге қоңырау шалатын ата-ана</td><td data-i18n="un5.b">Ата-ана кабинеті</td></tr>
+          <tr><td data-i18n="un6.a">Қолмен тексеру және Excel кестелері</td><td data-i18n="un6.b">Автоматты тексеру және талдау</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section id="student" class="stu">
+  <div class="wrap">
+    <h2 data-i18n="st.h2">Оқушы сабақтан тыс уақытта неге кіреді</h2>
+    <p class="lead" data-i18n="st.lead">Мектеп тапсырғаны үшін емес, өзіне керек болғаны үшін.</p>
+    <div class="stu-grid">
+      <ul class="why-in">
+        <li><h3 data-i18n="st1.t">Жеке мақсаты осында</h3><p data-i18n="st1.d">ЖОО мен мамандығын таңдайды, өткен жылдардың өту балын көреді. Емтиханға неше күн қалғаны әрдайым көз алдында.</p></li>
+        <li><h3 data-i18n="st2.t">Қатесі жоғалмайды</h3><p data-i18n="st2.d">Әр тесттегі қате жиналып, пән мен тақырып бойынша қайта жаттығуға шығады.</p></li>
+        <li><h3 data-i18n="st3.t">Күнделікті жоспар мен серия</h3><p data-i18n="st3.d">Күн сайын шағын мақсат орындайды. Серияны үзгісі келмейді, сондықтан ертең тағы кіреді.</p></li>
+        <li><h3 data-i18n="st4.t">Еңбегі Coins-пен бағаланады</h3><p data-i18n="st4.d">Белсенділігі үшін Coins жинап, оны дүкенде жұмсайды.</p></li>
+        <li><h3 data-i18n="st5.t">Сыныптастарымен жарысады</h3><p data-i18n="st5.d">Айлық рейтинг пен ең белсенділер тізімі бар.</p></li>
+        <li><h3 data-i18n="st6.t">Керек жаңалық өзі келеді</h3><p data-i18n="st6.d">Гранттар, таңдаған ЖОО жаңалығы және мектеп оқиғалары басты бетте тұрады.</p></li>
+      </ul>
+      <figure>
+        <div class="phone"><img src="assets/student-phone.webp" width="640" height="1258" loading="lazy" alt="Телефондағы оқушы беті" data-i18n-alt="alt.phone"></div>
+      </figure>
+    </div>
+    <div class="shots">
+      <figure><div class="shot"><img src="assets/student-home.webp" width="1600" height="1000" loading="lazy" alt="Оқушының басты беті" data-i18n-alt="alt.student"></div><figcaption data-i18n="st.cap1">Басты бет: тесттер, үй жұмысы және жаңалықтар</figcaption></figure>
+      <figure><div class="shot"><img src="assets/student-mistakes.webp" width="1600" height="1000" loading="lazy" alt="Менің қателерім беті" data-i18n-alt="alt.mistakes"></div><figcaption data-i18n="st.cap2">Менің қателерім: пән мен тақырып бойынша қайталау</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section id="functions">
+  <div class="wrap">
+    <h2 data-i18n="fn.h2">Бағаға кіретін функциялар</h2>
+    <p class="lead" data-i18n="fn.lead">Әр пакетте бес рөлдің барлық функциясы бар. Пакеттер тек оқушы санымен ерекшеленеді.</p>
+    <div class="fmap" id="fmap">
+      <div class="fm-tabs" role="tablist" aria-label="Рөлдер">
+        <button class="fm-tab" role="tab" type="button" id="fm-tab-student" aria-controls="fm-student" aria-selected="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 9l10-5 10 5-10 5-10-5z"/><path d="M6 11.5V16c0 1.2 2.7 2.5 6 2.5s6-1.3 6-2.5v-4.5"/><path d="M22 9v5"/></svg><span data-i18n="r.student">Оқушы</span></button>
+        <button class="fm-tab" role="tab" type="button" id="fm-tab-teacher" aria-controls="fm-teacher" aria-selected="false" tabindex="-1"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M12 16v4M8 20h8M7 9h6M7 12h4"/></svg><span data-i18n="r.teacher">Мұғалім</span></button>
+        <button class="fm-tab" role="tab" type="button" id="fm-tab-admin" aria-controls="fm-admin" aria-selected="false" tabindex="-1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg><span data-i18n="r.admin.full">Мектеп әкімшісі</span></button>
+        <button class="fm-tab" role="tab" type="button" id="fm-tab-smm" aria-controls="fm-smm" aria-selected="false" tabindex="-1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10v4h3l7 4V6l-7 4H4z"/><path d="M17.5 9a4 4 0 010 6"/><path d="M7 14l1 5h2"/></svg><span>SMM</span></button>
+        <button class="fm-tab" role="tab" type="button" id="fm-tab-parent" aria-controls="fm-parent" aria-selected="false" tabindex="-1"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="7" r="3"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><circle cx="17.5" cy="10" r="2"/><path d="M16.5 14.2c2.6 0 4.5 2 4.5 4.8"/></svg><span data-i18n="r.parent">Ата-ана</span></button>
+      </div>
+      <div class="fm-panel" role="tabpanel" id="fm-student" aria-labelledby="fm-tab-student">
+        <article class="mod" style="--m:0"><div class="mod-head"><span class="mod-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 01-1 1h-5v-6H9v6H4a1 1 0 01-1-1z"/></svg></span><h3><span data-i18n="g.s1">Басты бет</span></h3></div><ul class="chips" data-i18n-list="l.s1"><li>Үй жұмысы: мерзімі, материалдары, орындап жіберу</li><li>Емтиханға дейінгі кері санақ</li><li>Апталық сабақ кестесі</li><li>Coins дүкені</li><li>Рейтинг: ең белсенділер және айлық</li><li>Мектеп оқиғалары, ҰБТ, ЖОО және гранттар жаңалығы</li><li>Күнделікті жоспар мен серия</li></ul></article>
+        <article class="mod" style="--m:1"><div class="mod-head"><span class="mod-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6v3H9z"/><path d="M9 4.5H6.5A1.5 1.5 0 005 6v13.5A1.5 1.5 0 006.5 21h11a1.5 1.5 0 001.5-1.5V6a1.5 1.5 0 00-1.5-1.5H15"/><path d="M9 14l2 2 4-4"/></svg></span><h3><span data-i18n="g.s2">Тесттер</span></h3></div><ul class="chips" data-i18n-list="l.s2"><li>Weekly тест</li><li>Monthly тест: нәтиже, тарих, прогресс динамикасы</li><li>Байқау ҰБТ: 140 балл, тапсырмалар мұрағаты</li><li>Пән бойынша тест</li><li>Тақырып бойынша тест</li><li>Қателермен жұмыс</li><li>Прокторинг</li></ul></article>
+        <article class="mod" style="--m:2"><div class="mod-head"><span class="mod-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg></span><h3><span data-i18n="g.s3">Профиль және мақсат</span></h3></div><ul class="chips" data-i18n-list="l.s3"><li>Пәндер бойынша статистика, әлсіз тақырыптар</li><li>Менің мақсатым: ЖОО мен білім бағдарламасының 4 таңдауы</li><li>Өткен жылдардың өту балдары</li><li>Емтихан күні мен дайындық жоспары</li><li>Coins есебі</li></ul></article>
+        <article class="mod later" style="--m:3"><div class="mod-head"><span class="mod-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="3"/><circle cx="8" cy="12" r=".7"/><circle cx="12" cy="12" r=".7"/><circle cx="16" cy="12" r=".7"/></svg></span><h3><span data-i18n="g.s4">Бөлме</span><span class="soon" data-i18n="soon">Жақында</span></h3></div><ul class="chips" data-i18n-list="l.s4"><li>Бөлме ашу</li><li>Кодпен кіру</li></ul></article>
+        <article class="mod later" style="--m:4"><div class="mod-head"><span class="mod-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/><path d="M9 15.5l2 2 4-4"/></svg></span><h3><span data-i18n="g.att">Қатысу</span><span class="soon" data-i18n="soon">Жақында</span></h3></div><ul class="chips" data-i18n-list="l.s5"><li>Белсенді немесе белсенді емес статусы</li><li>Толық қатысқан айға Coins</li></ul></article>
+      </div>
+      <div class="fm-panel" role="tabpanel" id="fm-teacher" aria-labelledby="fm-tab-teacher" hidden>
+        <article class="mod" style="--m:0"><div class="mod-head"><span class="mod-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h11a3 3 0 013 3v13H8a3 3 0 01-3-3z"/><path d="M9 9h6M9 13h4"/></svg></span><h3><span data-i18n="g.t1">Үй жұмысы</span></h3></div><ul class="chips" data-i18n-list="l.t1"><li>Тапсырма жасау және жариялау</li><li>Материал тіркеу</li><li>Дедлайн қою</li></ul></article>
+        <article class="mod" style="--m:1"><div class="mod-head"><span class="mod-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6v3H9z"/><path d="M9 4.5H6.5A1.5 1.5 0 005 6v13.5A1.5 1.5 0 006.5 21h11a1.5 1.5 0 001.5-1.5V6a1.5 1.5 0 00-1.5-1.5H15"/><path d="M9 14l2 2 4-4"/></svg></span><h3><span data-i18n="g.s2">Тесттер</span></h3></div><ul class="chips" data-i18n-list="l.t2"><li>Word файлынан тест жүктеу</li><li>Сұрақ жасау (рұқсат болса)</li><li>Тест жариялау</li><li>Қолжетімді контентті басқару</li></ul></article>
+        <article class="mod" style="--m:2"><div class="mod-head"><span class="mod-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20h18"/><path d="M7 20v-8"/><path d="M12 20V5"/><path d="M17 20v-5"/></svg></span><h3><span data-i18n="g.t3">Талдау</span></h3></div><ul class="chips" data-i18n-list="l.t3"><li>Оқушылардың нәтижелері</li><li>Сыныптар талдауы</li><li>Пәндер бойынша талдау</li><li>Оқушылардың әлсіз тақырыптары</li><li>Тест статистикасы</li><li>Рейтингтер</li></ul></article>
+        <article class="mod later" style="--m:3"><div class="mod-head"><span class="mod-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/><path d="M9 15.5l2 2 4-4"/></svg></span><h3><span data-i18n="g.att">Қатысу</span><span class="soon" data-i18n="soon">Жақында</span></h3></div><ul class="chips" data-i18n-list="l.t4"><li>Оқушылардың қатысуы</li><li>Белсенді немесе белсенді емес статусы</li></ul></article>
+      </div>
+      <div class="fm-panel" role="tabpanel" id="fm-admin" aria-labelledby="fm-tab-admin" hidden>
+        <article class="mod" style="--m:0"><div class="mod-head"><span class="mod-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="7" r="3"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><circle cx="17.5" cy="10" r="2"/><path d="M16.5 14.2c2.6 0 4.5 2 4.5 4.8"/></svg></span><h3><span data-i18n="g.a1">Пайдаланушылар</span></h3></div><ul class="chips" data-i18n-list="l.a1"><li>Пайдаланушыларды басқару</li><li>Рөлдер мен рұқсаттар</li></ul></article>
+        <article class="mod" style="--m:1"><div class="mod-head"><span class="mod-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 109 9h-9z"/><path d="M15.5 3.6a9 9 0 014.9 4.9h-4.9z"/></svg></span><h3><span data-i18n="g.a2">Талдау тақтасы</span></h3></div><ul class="chips" data-i18n-list="l.a2"><li>Сыныптар статистикасы</li><li>Пәндер бойынша нәтижелер</li><li>Оқушылар талдауы</li><li>Тесттердің жалпы тиімділігі</li><li>ЖОО бойынша жиынтық дерек</li></ul></article>
+        <article class="mod" style="--m:2"><div class="mod-head"><span class="mod-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg></span><h3><span data-i18n="g.a3">Тесттерді басқару</span></h3></div><ul class="chips" data-i18n-list="l.a3"><li>Тест функцияларына қолжетімділік</li><li>Тестті бақылау</li><li>Толық рейтингтер</li></ul></article>
+        <article class="mod" style="--m:3"><div class="mod-head"><span class="mod-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg></span><h3><span data-i18n="g.a5">Жүйе баптаулары</span></h3></div><ul class="chips" data-i18n-list="l.a5"><li>My ҰБТ модулін қосу және өшіру</li><li>Қолжетімді функцияларды баптау</li></ul></article>
+        <article class="mod later" style="--m:4"><div class="mod-head"><span class="mod-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/><path d="M9 15.5l2 2 4-4"/></svg></span><h3><span data-i18n="g.a4">Қатысуды басқару</span><span class="soon" data-i18n="soon">Жақында</span></h3></div><ul class="chips" data-i18n-list="l.a4"><li>Қатысуды бақылау</li><li>Оқушылардың статусы</li><li>Модульді өшіру мүмкіндігі</li></ul></article>
+      </div>
+      <div class="fm-panel" role="tabpanel" id="fm-smm" aria-labelledby="fm-tab-smm" hidden>
+        <article class="mod" style="--m:0"><div class="mod-head"><span class="mod-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10v4h3l7 4V6l-7 4H4z"/><path d="M17.5 9a4 4 0 010 6"/><path d="M7 14l1 5h2"/></svg></span><h3><span data-i18n="g.m1">Жаңалықтар</span></h3></div><ul class="chips" data-i18n-list="l.m1"><li>Жаңалықтарды басқару</li><li>ЖОО жаңалықтарын модерациялау</li><li>Жаңалықтар оқушыларға көрінеді</li></ul></article>
+      </div>
+      <div class="fm-panel" role="tabpanel" id="fm-parent" aria-labelledby="fm-tab-parent" hidden>
+        <article class="mod later" style="--m:0"><div class="mod-head"><span class="mod-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17l5-5 4 3 8-8"/><path d="M15 7h5v5"/></svg></span><h3><span data-i18n="g.p1">Бала туралы</span><span class="soon" data-i18n="soon.app">Қосымшада, 2027 ж. ақпан</span></h3></div><ul class="chips" data-i18n-list="l.p1"><li>Баланың нәтижесін көру</li><li>Қалған функциялар нақтыланып жатыр</li></ul></article>
+      </div>
+    </div>
+    <p class="note" data-i18n="fn.note">«Жақында» деп белгіленген модульдер шыққан кезде қосымша ақысыз қосылады.</p>
+  </div>
+</section>
+
+<section id="why">
+  <div class="wrap">
+    <h2 data-i18n="us.h2">Неге BirLink</h2>
+    <ul class="usp">
+      <li><h3 data-i18n="us1.t">Бес құралдың орнына бір платформа</h3><p data-i18n="us1.d">Тест, үй жұмысы, кесте, жаңалық және талдау бір логинмен ашылады.</p></li>
+      <li><h3 data-i18n="us2.t">Бес рөл бір деректі көреді</h3><p data-i18n="us2.d">Оқушы тест тапсырған сәтте мұғалім талдауды, ата-ана нәтижені, әкімші жалпы көріністі көреді.</p></li>
+      <li><h3 data-i18n="us3.t">Тек тест емес, мотивация да</h3><p data-i18n="us3.d">Мақсат, кері санақ, күнделікті жоспар, Coins және рейтинг оқушыны күн сайын қайтарады.</p></li>
+      <li><h3 data-i18n="us4.t">ҰБТ форматына дәл</h3><p data-i18n="us4.d">Monthly тесті: 120 сұрақ, 140 балл, 240 минут. Сұрақтарды мектеп өзі Word файлынан жүктейді.</p></li>
+      <li><h3 data-i18n="us5.t">Әділ нәтиже</h3><p data-i18n="us5.d">Таймер серверде жүреді, прокторинг бар, дұрыс жауаптар тест кезінде оқушы құрылғысына жіберілмейді.</p></li>
+      <li><h3 data-i18n="us6.t">Мектепке икемделеді</h3><p data-i18n="us6.d">Интерфейс қазақша және орысша. Әкімші керек емес модульді өшіре алады. Жүктеме сынағында 2 000 оқушы тестті бір мезгілде қатесіз тапсырды.</p></li>
+    </ul>
+    <figure class="wide"><div class="shot"><img src="assets/teacher-analytics.webp" width="1600" height="1000" loading="lazy" alt="Мұғалімнің талдау беті" data-i18n-alt="alt.analytics"></div><figcaption data-i18n="us.cap">Мұғалімнің талдауы: сынып, пән және әлсіз тақырыптар</figcaption></figure>
+  </div>
+</section>
+
+<section id="pricing" class="price">
+  <div class="wrap">
+    <h2 data-i18n="pc.h2">Баға</h2>
+    <p class="lead" data-i18n="pc.lead">Бағаны мектептегі оқушы саны анықтайды. Төлем 9 оқу айына алынады, жаз айлары тегін.</p>
+    <table class="plans">
+      <thead><tr><th scope="col" data-i18n="pc.c1">Пакет</th><th scope="col" data-i18n="pc.c2">Оқушы саны</th><th scope="col" data-i18n="pc.c3">Айына</th></tr></thead>
+      <tbody>
+        <tr><th scope="row" data-i18n="pc.p1">Шағын</th><td data-i18n="pc.n1">500-ге дейін</td><td class="sum">50 000 ₸</td></tr>
+        <tr><th scope="row" data-i18n="pc.p2">Орта</th><td>501–2 000</td><td class="sum">150 000 ₸</td></tr>
+        <tr><th scope="row" data-i18n="pc.p3">Үлкен</th><td data-i18n="pc.n3">2 001-ден бастап</td><td class="sum">300 000 ₸</td></tr>
+      </tbody>
+    </table>
+    <p class="note" data-i18n="pc.note">Әр пакетке бес рөлдің барлық функциясы, логиндерді дайындау және мұғалімдерге платформаны үйрету кіреді.</p>
+  </div>
+</section>
+
+<section id="start">
+  <div class="wrap">
+    <h2 data-i18n="go.h2">Қалай бастаймыз</h2>
+    <ol class="steps">
+      <li><h3 data-i18n="go1.t">Бізге жазасыз</h3><p data-i18n="go1.d">Платформаны онлайн немесе мектепте көрсетеміз.</p></li>
+      <li><h3 data-i18n="go2.t">Тізім бересіз</h3><p data-i18n="go2.d">Оқушылар тізімі бойынша логиндерді өзіміз дайындаймыз.</p></li>
+      <li><h3 data-i18n="go3.t">Бірінші тестті бірге өткіземіз</h3><p data-i18n="go3.d">Пилотты бір байқау тесттен бастаймыз және мұғалімдерге платформаны үйретеміз.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="wrap">
+    <h2 data-i18n="faq.h2">Жиі қойылатын сұрақтар</h2>
+    <div class="faq">
+      <details><summary data-i18n="q1">Мектепке не керек?</summary><p data-i18n="a1">Интернет пен компьютер немесе телефон жеткілікті. Сұрақтарыңызды Word немесе Excel файлында бересіз, қалғанын платформа жасайды.</p></details>
+      <details><summary data-i18n="q2">Тест көшіруден қалай қорғалған?</summary><p data-i18n="a2">Таймер серверде жүреді, тест екі нұсқада беріледі, прокторинг бар. Дұрыс жауаптар тест кезінде оқушы құрылғысына жіберілмейді, баллды сервер есептейді.</p></details>
+      <details><summary data-i18n="q3">Платформа қай тілде?</summary><p data-i18n="a3">Интерфейс қазақша және орысша. Тапсырмалар мектеп жүктеген тілде қалады, автоматты аударма жоқ.</p></details>
+      <details><summary data-i18n="q4">Бір мезгілде қанша оқушы тапсыра алады?</summary><p data-i18n="a4">Жүктеме сынағында 2 000 оқушы Monthly тестін бір мезгілде қатесіз тапсырды.</p></details>
+      <details><summary data-i18n="q5">Мобильді қосымша бар ма?</summary><p data-i18n="a5">Қазір платформа телефон браузерінде жұмыс істейді. Android және iOS қосымшасы 2027 жылғы ақпанға жоспарланған, ата-ана кабинеті сонда ашылады.</p></details>
+      <details><summary data-i18n="q6">Жазда төлеу керек пе?</summary><p data-i18n="a6">Жоқ. Төлем 9 оқу айына ғана алынады.</p></details>
+      <details><summary data-i18n="q7">Оқушылар қалай тіркеледі?</summary><p data-i18n="a7">Оқушылар өздері тіркелмейді. Мектеп тізімі бойынша логиндерді біз дайындап береміз.</p></details>
+    </div>
+  </div>
+</section>
+
+<section id="contact" class="coop">
+  <div class="wrap">
+    <h2 data-i18n="ct.h2">Платформаны көрсетейік</h2>
+    <p class="lead" data-i18n="ct.lead">Жазыңыз немесе қоңырау шалыңыз, ыңғайлы уақытты келісеміз.</p>
+    <div class="reach">
+      <a class="btn btn-gold" href="https://t.me/koishin_08" target="_blank" rel="noopener" data-i18n="c.tg">Telegram-ға жазу</a>
+      <a class="btn btn-ghost" href="tel:+77476802008" data-i18n="c.call">Қоңырау шалу</a>
+      <a class="btn btn-ghost" href="mailto:baxalinkoishin@gmail.com" data-i18n="c.mail">Хат жазу</a>
+    </div>
+    <div class="contacts">
+      <div><span data-i18n="c.l1">Телефон</span><a href="tel:+77476802008">+7 747 680 20 08</a></div>
+      <div><span>Email</span><a href="mailto:baxalinkoishin@gmail.com">baxalinkoishin@gmail.com</a></div>
+      <div><span>Telegram</span><a href="https://t.me/koishin_08" target="_blank" rel="noopener">@koishin_08</a></div>
+      <div><span data-i18n="c.l4">Платформа</span><a href="https://birlink.asia" target="_blank" rel="noopener">birlink.asia</a></div>
+    </div>
+    <p class="aside" data-i18n="ct.aside">Инвесторлар мен серіктестерге таныстырылымды сұраныс бойынша жібереміз.</p>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 BirLink</span>
+    <span data-i18n="foot">Бір мақсат, бес рөл</span>
+  </div>
+</footer>
+
+<script>
+(function () {
+  // Role hub: five lines run from the role buttons down to the goal.
+  var hub = document.getElementById('hub'), svg = hub.querySelector('.links'), goal = document.getElementById('goal');
+  var tabs = Array.prototype.slice.call(hub.querySelectorAll('[role=tab]'));
+  var panels = tabs.map(function (t) { return document.getElementById(t.getAttribute('aria-controls')); });
+  var calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches, current = 0;
+
+  function draw() {
+    var box = svg.getBoundingClientRect(), w = Math.round(box.width), h = Math.round(box.height), mid = w / 2, out = '';
+    if (!w) return;
+    svg.setAttribute('viewBox', '0 0 ' + w + ' ' + h);
+    var order = tabs.map(function (t, i) { return i; }).filter(function (i) { return i !== current; }).concat(current);
+    order.forEach(function (i) {
+      var r = tabs[i].getBoundingClientRect(), x = Math.round(r.left + r.width / 2 - box.left);
+      out += '<path id="ln' + i + '" class="ln' + (i === current ? ' on' : '') + '" d="M' + x + ' 0C' + x + ' ' + Math.round(h * 0.7) + ' ' + mid + ' ' + Math.round(h * 0.3) + ' ' + mid + ' ' + h + '"/>';
+    });
+    out += '<circle class="dot" r="5" opacity="0"><animateMotion dur="0.7s" begin="indefinite" fill="freeze"><mpath href="#ln' + current + '"/></animateMotion><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.15;0.85;1" dur="0.7s" begin="indefinite"/></circle>';
+    svg.innerHTML = out;
+  }
+
+  function select(i, byUser) {
+    current = i;
+    tabs.forEach(function (t, n) {
+      t.setAttribute('aria-selected', String(n === i));
+      t.tabIndex = n === i ? 0 : -1;
+      panels[n].hidden = n !== i;
+      panels[n].classList.toggle('show', n === i && byUser);
+    });
+    draw();
+    if (byUser && !calm) {
+      var dot = svg.querySelector('.dot');
+      try {
+        dot.querySelector('animateMotion').beginElement();
+        dot.querySelector('animate').beginElement();
+      } catch (e) {}
+      goal.classList.remove('hit');
+      setTimeout(function () { goal.classList.add('hit'); }, 620);
+    }
+  }
+
+  tabs.forEach(function (t, i) {
+    t.addEventListener('click', function () { select(i, true); });
+    t.addEventListener('keydown', function (e) {
+      var next = e.key === 'ArrowRight' ? i + 1 : e.key === 'ArrowLeft' ? i - 1 : e.key === 'Home' ? 0 : e.key === 'End' ? tabs.length - 1 : null;
+      if (next === null) return;
+      e.preventDefault();
+      next = (next + tabs.length) % tabs.length;
+      select(next, true);
+      tabs[next].focus();
+    });
+  });
+  draw();
+  window.addEventListener('resize', draw);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(draw);
+  requestAnimationFrame(function () { requestAnimationFrame(function () { hub.classList.add('in'); }); });
+
+  // Function map: one role at a time; tiles play their entrance when shown.
+  var fmap = document.getElementById('fmap');
+  var ftabs = Array.prototype.slice.call(fmap.querySelectorAll('[role=tab]'));
+  var fpanels = ftabs.map(function (t) { return document.getElementById(t.getAttribute('aria-controls')); });
+  var fseen = false;
+  function fshow(i) {
+    ftabs.forEach(function (t, n) {
+      t.setAttribute('aria-selected', String(n === i));
+      t.tabIndex = n === i ? 0 : -1;
+      fpanels[n].hidden = n !== i;
+      fpanels[n].classList.remove('play');
+    });
+    if (!fseen) return;
+    void fpanels[i].offsetWidth;
+    fpanels[i].classList.add('play');
+  }
+  ftabs.forEach(function (t, i) {
+    t.addEventListener('click', function () { fshow(i); });
+    t.addEventListener('keydown', function (e) {
+      var next = e.key === 'ArrowRight' ? i + 1 : e.key === 'ArrowLeft' ? i - 1 : e.key === 'Home' ? 0 : e.key === 'End' ? ftabs.length - 1 : null;
+      if (next === null) return;
+      e.preventDefault();
+      next = (next + ftabs.length) % ftabs.length;
+      fshow(next);
+      ftabs[next].focus();
+    });
+  });
+  function fstart() {
+    fseen = true;
+    fpanels.forEach(function (p) { if (!p.hidden) p.classList.add('play'); });
+  }
+  if ('IntersectionObserver' in window) {
+    var fio = new IntersectionObserver(function (entries) {
+      if (entries.some(function (en) { return en.isIntersecting; })) { fio.disconnect(); fstart(); }
+    }, { rootMargin: '0px 0px -15% 0px' });
+    fio.observe(fmap);
+  } else { fstart(); }
+
+  // Language: Kazakh lives in the markup, Russian in this dictionary.
+  var ru = {
+    'skip': 'Перейти к содержанию',
+    'nav.problem': 'Проблема', 'nav.student': 'Ученику', 'nav.functions': 'Функции', 'nav.why': 'Почему мы', 'nav.pricing': 'Цена', 'nav.contact': 'Контакты',
+    'hero.h1': 'Одна цель, пять ролей',
+    'hero.sub': 'BirLink объединяет ученика, родителя, учителя, администратора школы и SMM-специалиста на одной платформе. Все работают на один результат: ученик получает высокий балл на ЕНТ.',
+    'hero.cta1': 'Попросить показать платформу', 'hero.cta2': 'Посмотреть функции',
+    'goal': 'Высокий балл ученика на ЕНТ',
+    'r.student': 'Ученик', 'r.parent': 'Родитель', 'r.teacher': 'Учитель', 'r.admin': 'Админ', 'r.admin.full': 'Администратор школы', 'r.smm.full': 'SMM-специалист',
+    'p.student.does': 'Ставит цель, сдаёт тесты, исправляет ошибки. Вся подготовка в одном месте.',
+    'p.student.ticks': ['Тесты Weekly и Monthly в формате ЕНТ', 'Тренировка по предмету и теме, работа над ошибками', 'Домашние задания, расписание и обратный отсчёт до экзамена', 'Рейтинг, Coins и ежедневный план'],
+    'p.student.feat': 'Особенность: ученик заходит сам и после уроков, потому что здесь его личная цель и прогресс.',
+    'p.parent.does': 'Знает результат ребёнка без звонков учителю.',
+    'p.parent.ticks': ['Последний результат и динамика ребёнка', 'Место в классе', 'Домашние задания и события школы'],
+    'p.parent.feat': 'Особенность: подключается к ребёнку по коду от школы. Кабинет откроется в мобильном приложении в феврале 2027 года.',
+    'p.teacher.does': 'Собирает тест за минуты и видит, кому какая помощь нужна.',
+    'p.teacher.ticks': ['Тест из файла Word: 7 минут вместо 2 часов', 'Домашние задания с материалами и дедлайном', 'Аналитика по классу, предмету и слабым темам', 'Прокторинг и рейтинги'],
+    'p.teacher.feat': 'Особенность: на проверку не уходит время, результат готов в момент окончания теста.',
+    'p.admin.does': 'Управляет всей подготовкой школы с одного экрана.',
+    'p.admin.ticks': ['Ученики и роли, импорт списка из Excel', 'Общая аналитика по классам и предметам', 'Контроль доступа к тестам', 'Включение и отключение модулей'],
+    'p.admin.feat': 'Особенность: логины печатаются одной кнопкой, ученики не регистрируются сами.',
+    'p.smm.does': 'Держит ученика в курсе новостей школы и вузов.',
+    'p.smm.ticks': ['Новости и события школы', 'Новости о вузах и грантах', 'Новость сразу видна на главной странице ученика'],
+    'p.smm.feat': 'Особенность: новость не теряется в чате и доходит до каждого ученика.',
+    'alt.student': 'Главная страница ученика', 'alt.teacher': 'Главная страница учителя', 'alt.admin': 'Список учеников у администратора', 'alt.smm': 'Лента новостей, которую видит ученик', 'alt.phone': 'Страница ученика на телефоне', 'alt.mistakes': 'Страница «Мои ошибки»', 'alt.analytics': 'Страница аналитики учителя',
+    'pr.h2': 'Почему подготовка не даёт результата',
+    'pr.lead': '24% сдававших ЕНТ не прошли порог, средний балл 69 из 140. Причина не только в знаниях.',
+    'pr1.t': 'Нет цели', 'pr1.d': 'Ученик не знает, в какой вуз хочет поступить и сколько баллов для этого нужно. Без цели желание учиться быстро гаснет.',
+    'pr2.t': 'Внимание рассеяно', 'pr2.d': 'Тест на одном сайте, домашнее задание в мессенджере, расписание на бумаге, новости в соцсетях. Ученик сначала ищет, где что лежит, и только потом учится.',
+    'pr3.t': 'Связь разорвана', 'pr3.d': 'Учитель проверяет один тест 2 часа, родитель узнаёт результат поздно, администратор не видит общей картины. Каждый видит только свою часть.',
+    'un.h3': 'BirLink собрал всё в одну платформу', 'un.before': 'Раньше', 'un.after': 'В BirLink',
+    'un1.a': 'Отдельные сайты для тестов ЕНТ', 'un1.b': 'Тесты Weekly, Monthly и тренировка',
+    'un2.a': 'Домашние задания в мессенджере', 'un2.b': 'Задания с дедлайном и материалами',
+    'un3.a': 'Расписание на бумаге', 'un3.b': 'Расписание занятий на неделю',
+    'un4.a': 'Новости в соцсетях', 'un4.b': 'Новости школы, вузов и грантов на одной доске',
+    'un5.a': 'Родитель звонит учителю', 'un5.b': 'Кабинет родителя',
+    'un6.a': 'Ручная проверка и таблицы Excel', 'un6.b': 'Автоматическая проверка и аналитика',
+    'st.h2': 'Зачем ученику заходить после уроков',
+    'st.lead': 'Не потому что задала школа, а потому что это нужно ему самому.',
+    'st1.t': 'Здесь его личная цель', 'st1.d': 'Выбирает вуз и специальность, видит проходные баллы прошлых лет. Сколько дней до экзамена, всегда перед глазами.',
+    'st2.t': 'Ошибки не теряются', 'st2.d': 'Ошибки из каждого теста собираются и возвращаются на тренировку по предмету и теме.',
+    'st3.t': 'Ежедневный план и серия', 'st3.d': 'Каждый день выполняет небольшую цель. Серию не хочется прерывать, поэтому завтра он зайдёт снова.',
+    'st4.t': 'Старания оцениваются в Coins', 'st4.d': 'За активность копит Coins и тратит их в магазине.',
+    'st5.t': 'Соревнуется с одноклассниками', 'st5.d': 'Есть месячный рейтинг и список самых активных.',
+    'st6.t': 'Нужные новости приходят сами', 'st6.d': 'Гранты, новости выбранного вуза и события школы стоят на главной странице.',
+    'st.cap1': 'Главная: тесты, домашние задания и новости', 'st.cap2': 'Мои ошибки: повторение по предмету и теме',
+    'fn.h2': 'Функции, которые входят в цену',
+    'fn.lead': 'В каждом пакете есть все функции пяти ролей. Пакеты отличаются только числом учеников.',
+    'fn.note': 'Модули с пометкой «Скоро» подключатся без доплаты, когда выйдут.',
+    'soon': 'Скоро', 'soon.app': 'В приложении, февраль 2027',
+    'g.s1': 'Главный экран', 'g.s2': 'Тесты', 'g.s3': 'Профиль и цель', 'g.s4': 'Комната', 'g.att': 'Посещаемость',
+    'g.t1': 'Домашние задания', 'g.t3': 'Аналитика',
+    'g.a1': 'Пользователи', 'g.a2': 'Панель аналитики', 'g.a3': 'Управление тестированием', 'g.a4': 'Управление посещаемостью', 'g.a5': 'Настройки системы',
+    'g.m1': 'Новости', 'g.p1': 'О ребёнке',
+    'l.s1': ['Домашние задания: сроки, материалы, отправка', 'Обратный отсчёт до экзамена', 'Расписание занятий на неделю', 'Магазин за Coins', 'Рейтинг: самые активные и месячный', 'События школы, новости о ЕНТ, вузах и грантах', 'Ежедневный план и серия'],
+    'l.s2': ['Тест Weekly', 'Тест Monthly: результат, история, динамика прогресса', 'Пробное ЕНТ: 140 баллов, архив заданий', 'Тест по предмету', 'Тест по теме', 'Работа над ошибками', 'Прокторинг'],
+    'l.s3': ['Статистика по предметам, слабые темы', 'Моя цель: 4 выбора вуза и образовательной программы', 'Проходные баллы прошлых лет', 'Дата экзамена и план подготовки', 'Счёт Coins'],
+    'l.s4': ['Открыть комнату', 'Войти по коду'],
+    'l.s5': ['Статус: активен или неактивен', 'Coins за полную посещаемость месяца'],
+    'l.t1': ['Создание и публикация заданий', 'Прикрепление материалов', 'Установка дедлайна'],
+    'l.t2': ['Загрузка теста из файла Word', 'Создание вопросов (при наличии прав)', 'Публикация тестов', 'Управление доступным контентом'],
+    'l.t3': ['Результаты учеников', 'Аналитика классов', 'Аналитика по предметам', 'Слабые темы учеников', 'Статистика тестирования', 'Рейтинги'],
+    'l.t4': ['Посещаемость учеников', 'Статус: активен или неактивен'],
+    'l.a1': ['Управление пользователями', 'Роли и разрешения'],
+    'l.a2': ['Статистика классов', 'Результаты по предметам', 'Аналитика учеников', 'Общая эффективность тестирования', 'Сводные данные по вузам'],
+    'l.a3': ['Доступ к тестовым функциям', 'Контроль тестирования', 'Полные рейтинги'],
+    'l.a4': ['Контроль посещаемости', 'Статусы учеников', 'Модуль можно отключить'],
+    'l.a5': ['Включение и отключение модуля My ҰБТ', 'Настройка доступных функций'],
+    'l.m1': ['Управление новостями', 'Модерация новостей вузов', 'Новости показываются ученикам'],
+    'l.p1': ['Просмотр результатов ребёнка', 'Остальные функции уточняются'],
+    'us.h2': 'Почему BirLink',
+    'us1.t': 'Одна платформа вместо пяти инструментов', 'us1.d': 'Тесты, домашние задания, расписание, новости и аналитика открываются одним логином.',
+    'us2.t': 'Пять ролей видят одни данные', 'us2.d': 'Как только ученик сдал тест, учитель видит разбор, родитель результат, а администратор общую картину.',
+    'us3.t': 'Не только тесты, но и мотивация', 'us3.d': 'Цель, обратный отсчёт, ежедневный план, Coins и рейтинг возвращают ученика каждый день.',
+    'us4.t': 'Точно по формату ЕНТ', 'us4.d': 'Тест Monthly: 120 вопросов, 140 баллов, 240 минут. Вопросы школа загружает сама из файла Word.',
+    'us5.t': 'Честный результат', 'us5.d': 'Таймер идёт на сервере, есть прокторинг, правильные ответы во время теста на устройство ученика не отправляются.',
+    'us6.t': 'Подстраивается под школу', 'us6.d': 'Интерфейс на казахском и русском. Администратор может отключить ненужный модуль. На нагрузочном тесте 2 000 учеников сдали тест одновременно без ошибок.',
+    'us.cap': 'Аналитика учителя: класс, предмет и слабые темы',
+    'pc.h2': 'Цена',
+    'pc.lead': 'Цена зависит от числа учеников в школе. Оплата за 9 учебных месяцев, летние месяцы бесплатно.',
+    'pc.c1': 'Пакет', 'pc.c2': 'Учеников', 'pc.c3': 'В месяц',
+    'pc.p1': 'Малый', 'pc.p2': 'Средний', 'pc.p3': 'Большой', 'pc.n1': 'до 500', 'pc.n3': 'от 2 001',
+    'pc.note': 'В каждый пакет входят все функции пяти ролей, подготовка логинов и обучение учителей работе с платформой.',
+    'go.h2': 'Как начать',
+    'go1.t': 'Вы пишете нам', 'go1.d': 'Покажем платформу онлайн или в школе.',
+    'go2.t': 'Передаёте список', 'go2.d': 'Логины по списку учеников готовим сами.',
+    'go3.t': 'Проводим первый тест вместе', 'go3.d': 'Пилот начинаем с одного пробного теста и обучаем учителей работе с платформой.',
+    'faq.h2': 'Частые вопросы',
+    'q1': 'Что нужно школе?', 'a1': 'Достаточно интернета и компьютеров или телефонов. Вопросы вы передаёте в файле Word или Excel, остальное делает платформа.',
+    'q2': 'Как тест защищён от списывания?', 'a2': 'Таймер идёт на сервере, тест выдаётся в двух вариантах, есть прокторинг. Правильные ответы во время теста на устройство ученика не отправляются, баллы считает сервер.',
+    'q3': 'На каком языке платформа?', 'a3': 'Интерфейс на казахском и русском. Задания остаются на том языке, на котором их загрузила школа, автоматического перевода нет.',
+    'q4': 'Сколько учеников могут сдавать одновременно?', 'a4': 'На нагрузочном тесте 2 000 учеников одновременно сдали Monthly без ошибок.',
+    'q5': 'Есть ли мобильное приложение?', 'a5': 'Сейчас платформа работает в браузере телефона. Приложение для Android и iOS запланировано на февраль 2027 года, в нём откроется кабинет родителя.',
+    'q6': 'Нужно ли платить летом?', 'a6': 'Нет. Оплата только за 9 учебных месяцев.',
+    'q7': 'Как регистрируются ученики?', 'a7': 'Ученики не регистрируются сами. Логины по списку школы готовим мы.',
+    'ct.h2': 'Давайте покажем платформу',
+    'ct.lead': 'Напишите или позвоните, договоримся об удобном времени.',
+    'c.tg': 'Написать в Telegram', 'c.call': 'Позвонить', 'c.mail': 'Написать письмо', 'c.l1': 'Телефон', 'c.l4': 'Платформа',
+    'ct.aside': 'Инвесторам и партнёрам отправим презентацию по запросу.',
+    'foot': 'Одна цель, пять ролей'
+  };
+  var meta = {
+    kk: { title: document.title, desc: document.querySelector('meta[name=description]').content },
+    ru: { title: 'BirLink — одна цель, пять ролей: платформа ЕНТ для школ', desc: 'BirLink объединяет ученика, родителя, учителя, администратора школы и SMM-специалиста: тесты, домашние задания, расписание, цель, новости и аналитика в одном месте.' }
+  };
+  var nodes = document.querySelectorAll('[data-i18n]'), alts = document.querySelectorAll('[data-i18n-alt]'), lists = document.querySelectorAll('[data-i18n-list]');
+  var kk = {}, kkAlt = {}, kkList = {};
+  nodes.forEach(function (el) { kk[el.dataset.i18n] = el.textContent; });
+  alts.forEach(function (el) { kkAlt[el.dataset.i18nAlt] = el.alt; });
+  lists.forEach(function (el) { kkList[el.dataset.i18nList] = Array.prototype.map.call(el.children, function (li) { return li.textContent; }); });
+
+  function setLang(lang) {
+    var dict = lang === 'ru' ? ru : kk;
+    nodes.forEach(function (el) { var v = dict[el.dataset.i18n]; if (v) el.textContent = v; });
+    alts.forEach(function (el) { el.alt = lang === 'ru' ? (ru[el.dataset.i18nAlt] || el.alt) : kkAlt[el.dataset.i18nAlt]; });
+    lists.forEach(function (el) {
+      var items = (lang === 'ru' ? ru : kkList)[el.dataset.i18nList];
+      if (!items) return;
+      el.textContent = '';
+      items.forEach(function (t) { var li = document.createElement('li'); li.textContent = t; el.appendChild(li); });
+    });
+    document.documentElement.lang = lang;
+    document.title = meta[lang].title;
+    document.querySelector('meta[name=description]').content = meta[lang].desc;
+    document.querySelectorAll('.lang button').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.lang === lang)); });
+    try { localStorage.setItem('lang', lang); } catch (e) {}
+    draw();
+  }
+  document.querySelectorAll('.lang button').forEach(function (b) {
+    b.addEventListener('click', function () { setLang(b.dataset.lang); });
+  });
+  var asked = new URLSearchParams(location.search).get('lang'), saved = null;
+  try { saved = localStorage.getItem('lang'); } catch (e) {}
+  if ((asked || saved) === 'ru') setLang('ru');
+})();
+</script>
+</body>
+</html>

@@ -175,6 +175,24 @@ figcaption{font-size:14px;color:var(--muted);margin-top:10px}
 .plans tbody tr:last-child td,.plans tbody tr:last-child th{border-bottom:0}
 .plans tbody th{font-size:1.15rem;font-weight:700}
 .plans td.sum{font-size:1.15rem;font-weight:700;color:var(--blue);white-space:nowrap}
+.plans .rng{white-space:nowrap}
+.plans td.sum small{display:block;font-size:.85rem;font-weight:500;color:var(--muted)}
+.price-grid{margin-top:28px;display:grid;gap:24px;align-items:start}
+.price-grid .plans{margin-top:0}
+@media (min-width:900px){.price-grid{grid-template-columns:7fr 5fr;gap:32px}}
+.calc{background:var(--white);border:2px solid var(--blue);border-radius:18px;padding:clamp(20px,2.6vw,28px)}
+.calc h3{font-size:1.25rem;font-weight:700}
+.calc label{display:block;font-size:14px;font-weight:600;color:var(--muted);margin-top:16px}
+.calc input{display:block;width:100%;margin-top:6px;font:inherit;font-size:1.1rem;color:var(--ink);background:var(--white);border:1.5px solid var(--line);border-radius:12px;padding:10px 14px;min-height:48px}
+.calc input:hover{border-color:var(--blue)}
+.calc-out{margin:20px 0 0}
+.calc-out div{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:10px 0;border-top:1px solid var(--line)}
+.calc-out dt{color:var(--muted);font-size:.95rem}
+.calc-out dd{margin:0;font-weight:700;white-space:nowrap}
+.calc-out div:first-child dd{font-size:1.6rem;color:var(--blue)}
+.calc-note{margin-top:6px;font-size:.92rem;color:var(--muted);min-height:1.5em}
+.terms{margin-top:20px;display:flex;flex-wrap:wrap;gap:8px}
+.terms li{background:var(--white);border:1px solid var(--line);border-radius:999px;padding:7px 14px;font-size:.95rem}
 
 /* Start */
 .steps{margin-top:32px;display:grid;gap:24px;counter-reset:s}
@@ -314,7 +332,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
         <ul class="ticks" data-i18n-list="p.admin.ticks"><li>Оқушылар мен рөлдер, тізімді Excel-ден импорттау</li><li>Сыныптар мен пәндер бойынша жалпы талдау</li><li>Тесттерге қолжетімділікті бақылау</li><li>Модульдерді қосу және өшіру</li></ul>
         <p class="feat" data-i18n="p.admin.feat">Ерекшелігі: логиндер бір батырмамен басып шығарылады, оқушылар өздері тіркелмейді.</p>
       </div>
-      <figure class="shot"><img src="assets/admin-students.webp" width="1600" height="533" loading="lazy" alt="Әкімшінің оқушылар тізімі" data-i18n-alt="alt.admin"></figure>
+      <figure class="shot"><img src="assets/admin-students.webp" width="1600" height="720" loading="lazy" alt="Әкімшінің оқушылар тізімі" data-i18n-alt="alt.admin"></figure>
     </article>
 
     <article class="panel" role="tabpanel" id="panel-smm" aria-labelledby="tab-smm" tabindex="0" hidden>
@@ -324,7 +342,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
         <ul class="ticks" data-i18n-list="p.smm.ticks"><li>Мектеп жаңалықтары мен оқиғалары</li><li>ЖОО және гранттар туралы жаңалықтар</li><li>Жаңалық оқушының басты бетінде бірден көрінеді</li></ul>
         <p class="feat" data-i18n="p.smm.feat">Ерекшелігі: жаңалық чатта жоғалмайды, әр оқушыға жетеді.</p>
       </div>
-      <figure class="shot"><img src="assets/smm-feed.webp" width="1600" height="730" loading="lazy" alt="Оқушы көретін жаңалықтар лентасы" data-i18n-alt="alt.smm"></figure>
+      <figure class="shot"><img src="assets/smm-feed.webp" width="1260" height="615" loading="lazy" alt="Оқушы көретін жаңалықтар лентасы" data-i18n-alt="alt.smm"></figure>
     </article>
   </div>
 </section>
@@ -370,7 +388,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
         <li><h3 data-i18n="st6.t">Керек жаңалық өзі келеді</h3><p data-i18n="st6.d">Гранттар, таңдаған ЖОО жаңалығы және мектеп оқиғалары басты бетте тұрады.</p></li>
       </ul>
       <figure>
-        <div class="phone"><img src="assets/student-phone.webp" width="640" height="1258" loading="lazy" alt="Телефондағы оқушы беті" data-i18n-alt="alt.phone"></div>
+        <div class="phone"><img src="assets/student-phone.webp" width="720" height="1440" loading="lazy" alt="Телефондағы оқушы беті" data-i18n-alt="alt.phone"></div>
       </figure>
     </div>
     <div class="shots">
@@ -383,7 +401,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
 <section id="functions">
   <div class="wrap">
     <h2 data-i18n="fn.h2">Бағаға кіретін функциялар</h2>
-    <p class="lead" data-i18n="fn.lead">Әр пакетте бес рөлдің барлық функциясы бар. Пакеттер тек оқушы санымен ерекшеленеді.</p>
+    <p class="lead" data-i18n="fn.lead">Бес рөлдің барлық функциясы әр клиентке бірдей қолжетімді. Баға тек оқушы санына байланысты.</p>
     <div class="fmap" id="fmap">
       <div class="fm-tabs" role="tablist" aria-label="Рөлдер">
         <button class="fm-tab" role="tab" type="button" id="fm-tab-student" aria-controls="fm-student" aria-selected="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 9l10-5 10 5-10 5-10-5z"/><path d="M6 11.5V16c0 1.2 2.7 2.5 6 2.5s6-1.3 6-2.5v-4.5"/><path d="M22 9v5"/></svg><span data-i18n="r.student">Оқушы</span></button>
@@ -441,16 +459,33 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
 <section id="pricing" class="price">
   <div class="wrap">
     <h2 data-i18n="pc.h2">Баға</h2>
-    <p class="lead" data-i18n="pc.lead">Бағаны мектептегі оқушы саны анықтайды. Төлем 9 оқу айына алынады, жаз айлары тегін.</p>
-    <table class="plans">
-      <thead><tr><th scope="col" data-i18n="pc.c1">Пакет</th><th scope="col" data-i18n="pc.c2">Оқушы саны</th><th scope="col" data-i18n="pc.c3">Айына</th></tr></thead>
-      <tbody>
-        <tr><th scope="row" data-i18n="pc.p1">Шағын</th><td data-i18n="pc.n1">500-ге дейін</td><td class="sum">50 000 ₸</td></tr>
-        <tr><th scope="row" data-i18n="pc.p2">Орта</th><td>501–2 000</td><td class="sum">150 000 ₸</td></tr>
-        <tr><th scope="row" data-i18n="pc.p3">Үлкен</th><td data-i18n="pc.n3">2 001-ден бастап</td><td class="sum">300 000 ₸</td></tr>
-      </tbody>
-    </table>
-    <p class="note" data-i18n="pc.note">Әр пакетке бес рөлдің барлық функциясы, логиндерді дайындау және мұғалімдерге платформаны үйрету кіреді.</p>
+    <p class="lead" data-i18n="pc.lead">Баға оқушы санынан есептеледі, сондықтан шағын курсқа да, үлкен мектепке де әділ. Төлем 9 оқу айына алынады, жаз айлары тегін.</p>
+    <div class="price-grid">
+      <table class="plans">
+        <thead><tr><th scope="col" data-i18n="pc.c1">Кімге</th><th scope="col" data-i18n="pc.c2">Оқушы саны</th><th scope="col" data-i18n="pc.c3">Айына</th></tr></thead>
+        <tbody>
+          <tr><th scope="row" data-i18n="pc.p1">Курс</th><td data-i18n="pc.n1">100-ге дейін</td><td class="sum">450 ₸ <small data-i18n="pc.per">бір оқушыға</small></td></tr>
+          <tr><th scope="row" data-i18n="pc.p2">Шағын мектеп</th><td class="rng">101–200</td><td class="sum">400 ₸ <small data-i18n="pc.per">бір оқушыға</small></td></tr>
+          <tr><th scope="row" data-i18n="pc.p3">Мектеп</th><td class="rng">201–499</td><td class="sum">300 ₸ <small data-i18n="pc.per">бір оқушыға</small></td></tr>
+          <tr><th scope="row" data-i18n="pc.p4">Үлкен мектеп</th><td data-i18n="pc.n4">500-ден бастап</td><td class="sum">150 000 ₸ <small data-i18n="pc.school">мектепке</small></td></tr>
+        </tbody>
+      </table>
+      <div class="calc" id="calc">
+        <h3 data-i18n="cl.h3">Бағаңызды есептеңіз</h3>
+        <label for="cl-n" data-i18n="cl.n">Бір мектептегі оқушы саны</label>
+        <input id="cl-n" type="number" inputmode="numeric" min="1" max="10000" step="1" value="350">
+        <label for="cl-s" data-i18n="cl.s">Мектеп немесе филиал саны</label>
+        <input id="cl-s" type="number" inputmode="numeric" min="1" max="50" step="1" value="1">
+        <dl class="calc-out" aria-live="polite">
+          <div><dt data-i18n="cl.m">Айына</dt><dd id="cl-m">105 000 ₸</dd></div>
+          <div><dt data-i18n="cl.y">Оқу жылына, 9 ай</dt><dd id="cl-y">945 000 ₸</dd></div>
+          <div><dt data-i18n="cl.u">Жылды бірден төлесеңіз, −10%</dt><dd id="cl-u">850 500 ₸</dd></div>
+        </dl>
+        <p class="calc-note" id="cl-note">Бір оқушыға айына 300 ₸.</p>
+      </div>
+    </div>
+    <ul class="terms" data-i18n-list="pc.terms"><li>Ең аз төлем: айына 12 000 ₸</li><li>2–3 мектептен тұратын желіге −15%</li><li>4 және одан көп мектепке −25%</li><li>Жылды бірден төлесеңіз −10%</li></ul>
+    <p class="note" data-i18n="pc.note">Бағаға бес рөлдің барлық функциясы, логиндерді дайындау және мұғалімдерге платформаны үйрету кіреді.</p>
   </div>
 </section>
 
@@ -476,6 +511,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
       <details><summary data-i18n="q5">Мобильді қосымша бар ма?</summary><p data-i18n="a5">Қазір платформа телефон браузерінде жұмыс істейді. Android және iOS қосымшасы 2027 жылғы ақпанға жоспарланған, ата-ана кабинеті сонда ашылады.</p></details>
       <details><summary data-i18n="q6">Жазда төлеу керек пе?</summary><p data-i18n="a6">Жоқ. Төлем 9 оқу айына ғана алынады.</p></details>
       <details><summary data-i18n="q7">Оқушылар қалай тіркеледі?</summary><p data-i18n="a7">Оқушылар өздері тіркелмейді. Мектеп тізімі бойынша логиндерді біз дайындап береміз.</p></details>
+      <details><summary data-i18n="q8">Курсқа немесе мектептер желісіне бола ма?</summary><p data-i18n="a8">Иә. 100 оқушыға дейінгі курс бір оқушыға 450 ₸ төлейді, ең аз төлем айына 12 000 ₸. Желіде әр мектептің бағасы бөлек есептеледі, содан кейін 2–3 мектепке 15%, 4 және одан көп мектепке 25% жеңілдік беріледі.</p></details>
     </div>
   </div>
 </section>
@@ -602,6 +638,44 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
     fio.observe(fmap);
   } else { fstart(); }
 
+  // Price calculator: the same ladder as the financial model (sheet «Прайс»).
+  // A school pays per pupil by its tier, or by the next tier when that comes out cheaper,
+  // never above the cap and never below the minimum; networks get a discount on the total.
+  var PRICE = { tiers: [[100, 450], [200, 400], [Infinity, 300]], cap: 150000, min: 12000, months: 9, upfront: 0.1 };
+  var curLang = 'kk';
+  var calcText = {
+    kk: { pupil: 'Бір оқушыға айына {v}.', min: 'Ең аз төлем — айына 12 000 ₸.', cap: 'Үлкен мектеп оқушы санына қарамай 150 000 ₸ төлейді.', net: 'Желі жеңілдігі −{v}% есептелді.' },
+    ru: { pupil: 'За ученика {v} в месяц.', min: 'Минимальный платёж — 12 000 ₸ в месяц.', cap: 'Большая школа платит 150 000 ₸ при любом числе учеников.', net: 'Учтена скидка сети −{v}%.' }
+  };
+  var clN = document.getElementById('cl-n'), clS = document.getElementById('cl-s');
+  function money(v) { return Math.round(v).toLocaleString('ru-RU') + ' ₸'; }
+  function schoolPrice(n) {
+    var best = PRICE.cap, from = 1;
+    PRICE.tiers.forEach(function (t) { if (n <= t[0]) best = Math.min(best, t[1] * Math.max(n, from)); from = t[0] + 1; });
+    return Math.max(PRICE.min, best);
+  }
+  function calc() {
+    var n = Math.floor(Number(clN.value)), s = Math.floor(Number(clS.value)), t = calcText[curLang];
+    var out = ['cl-m', 'cl-y', 'cl-u'].map(function (id) { return document.getElementById(id); }), note = document.getElementById('cl-note');
+    if (!(n >= 1 && n <= 10000 && s >= 1 && s <= 50)) {
+      out.forEach(function (el) { el.textContent = '—'; });
+      note.textContent = '';
+      return;
+    }
+    var one = schoolPrice(n), off = s >= 4 ? 0.25 : s >= 2 ? 0.15 : 0, month = Math.round(one * s * (1 - off)), year = month * PRICE.months;
+    out[0].textContent = money(month);
+    out[1].textContent = money(year);
+    out[2].textContent = money(year * (1 - PRICE.upfront));
+    var lines = [t.pupil.replace('{v}', money(month / (n * s)))];
+    if (one === PRICE.min) lines.push(t.min);
+    else if (one === PRICE.cap && n > PRICE.cap / PRICE.tiers[2][1]) lines.push(t.cap);
+    if (off) lines.push(t.net.replace('{v}', String(off * 100)));
+    note.textContent = lines.join(' ');
+  }
+  clN.addEventListener('input', calc);
+  clS.addEventListener('input', calc);
+  calc();
+
   // Language: Kazakh lives in the markup, Russian in this dictionary.
   var ru = {
     'skip': 'Перейти к содержанию',
@@ -649,7 +723,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
     'st6.t': 'Нужные новости приходят сами', 'st6.d': 'Гранты, новости выбранного вуза и события школы стоят на главной странице.',
     'st.cap1': 'Главная: тесты, домашние задания и новости', 'st.cap2': 'Мои ошибки: повторение по предмету и теме',
     'fn.h2': 'Функции, которые входят в цену',
-    'fn.lead': 'В каждом пакете есть все функции пяти ролей. Пакеты отличаются только числом учеников.',
+    'fn.lead': 'Все функции пяти ролей доступны каждому клиенту одинаково. Цена зависит только от числа учеников.',
     'fn.note': 'Модули с пометкой «Скоро» подключатся без доплаты, когда выйдут.',
     'soon': 'Скоро', 'soon.app': 'В приложении, февраль 2027',
     'g.s1': 'Главный экран', 'g.s2': 'Тесты', 'g.s3': 'Профиль и цель', 'g.s4': 'Комната', 'g.att': 'Посещаемость',
@@ -681,10 +755,14 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
     'us6.t': 'Подстраивается под школу', 'us6.d': 'Интерфейс на казахском и русском. Администратор может отключить ненужный модуль. На нагрузочном тесте 2 000 учеников сдали тест одновременно без ошибок.',
     'us.cap': 'Аналитика учителя: класс, предмет и слабые темы',
     'pc.h2': 'Цена',
-    'pc.lead': 'Цена зависит от числа учеников в школе. Оплата за 9 учебных месяцев, летние месяцы бесплатно.',
-    'pc.c1': 'Пакет', 'pc.c2': 'Учеников', 'pc.c3': 'В месяц',
-    'pc.p1': 'Малый', 'pc.p2': 'Средний', 'pc.p3': 'Большой', 'pc.n1': 'до 500', 'pc.n3': 'от 2 001',
-    'pc.note': 'В каждый пакет входят все функции пяти ролей, подготовка логинов и обучение учителей работе с платформой.',
+    'pc.lead': 'Цена считается от числа учеников, поэтому честная и для небольшого курса, и для большой школы. Оплата за 9 учебных месяцев, летние месяцы бесплатно.',
+    'pc.c1': 'Для кого', 'pc.c2': 'Учеников', 'pc.c3': 'В месяц',
+    'pc.p1': 'Курс', 'pc.p2': 'Малая школа', 'pc.p3': 'Школа', 'pc.p4': 'Большая школа', 'pc.n1': 'до 100', 'pc.n4': 'от 500',
+    'pc.per': 'за ученика', 'pc.school': 'за школу',
+    'cl.h3': 'Рассчитайте свою цену', 'cl.n': 'Учеников в одной школе', 'cl.s': 'Школ или филиалов',
+    'cl.m': 'В месяц', 'cl.y': 'За учебный год, 9 месяцев', 'cl.u': 'При оплате года сразу, −10%',
+    'pc.terms': ['Минимум 12 000 ₸ в месяц', 'Сеть из 2–3 школ: −15%', 'Сеть от 4 школ: −25%', 'Оплата за год сразу: −10%'],
+    'pc.note': 'В цену входят все функции пяти ролей, подготовка логинов и обучение учителей работе с платформой.',
     'go.h2': 'Как начать',
     'go1.t': 'Вы пишете нам', 'go1.d': 'Покажем платформу онлайн или в школе.',
     'go2.t': 'Передаёте список', 'go2.d': 'Логины по списку учеников готовим сами.',
@@ -697,6 +775,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
     'q5': 'Есть ли мобильное приложение?', 'a5': 'Сейчас платформа работает в браузере телефона. Приложение для Android и iOS запланировано на февраль 2027 года, в нём откроется кабинет родителя.',
     'q6': 'Нужно ли платить летом?', 'a6': 'Нет. Оплата только за 9 учебных месяцев.',
     'q7': 'Как регистрируются ученики?', 'a7': 'Ученики не регистрируются сами. Логины по списку школы готовим мы.',
+    'q8': 'Подходит ли курсу или сети школ?', 'a8': 'Да. Курс до 100 учеников платит 450 ₸ за ученика, минимум 12 000 ₸ в месяц. В сети цена каждой школы считается отдельно, затем скидка 15% для 2–3 школ и 25% для 4 и более.',
     'ct.h2': 'Давайте покажем платформу',
     'ct.lead': 'Напишите или позвоните, договоримся об удобном времени.',
     'c.tg': 'Написать в Telegram', 'c.call': 'Позвонить', 'c.mail': 'Написать письмо', 'c.l1': 'Телефон', 'c.l4': 'Платформа',
@@ -728,6 +807,8 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
     document.querySelector('meta[name=description]').content = meta[lang].desc;
     document.querySelectorAll('.lang button').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.lang === lang)); });
     try { localStorage.setItem('lang', lang); } catch (e) {}
+    curLang = lang;
+    calc();
     draw();
   }
   document.querySelectorAll('.lang button').forEach(function (b) {

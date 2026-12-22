@@ -1,0 +1,48 @@
+name: Deploy landing
+
+# Every push to main goes live on https://info.birlink.asia.
+# The SSH key in LANDING_SSH_KEY is restricted on the server to
+# `rrsync -wo /var/www/birlink-landing`: it can only upload into that folder.
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: birlink-landing-deploy
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Configure SSH
+        env:
+          LANDING_SSH_KEY: ${{ secrets.LANDING_SSH_KEY }}
+          LANDING_HOST: ${{ secrets.LANDING_HOST }}
+        run: |
+          install -m 700 -d ~/.ssh
+          printf '%s\n' "$LANDING_SSH_KEY" > ~/.ssh/deploy_key
+          chmod 600 ~/.ssh/deploy_key
+          ssh-keyscan -T 15 -H "$LANDING_HOST" >> ~/.ssh/known_hosts
+
+      - name: Upload site
+        env:
+          LANDING_HOST: ${{ secrets.LANDING_HOST }}
+        run: |
+          rsync -rlptz --delete --chmod=D755,F644 \
+            -e "ssh -i ~/.ssh/deploy_key -o BatchMode=yes" \
+            index.html assets "ubuntu@$LANDING_HOST:/"
+
+      - name: Verify live site
+        run: |
+          curl -fsS -o /dev/null https://info.birlink.asia/
+          curl -fsS -o /dev/null https://info.birlink.asia/assets/og.jpg

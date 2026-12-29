@@ -266,6 +266,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
     <p class="sub" data-i18n="hero.sub">BirLink оқушыны, ата-ананы, мұғалімді, мектеп әкімшісін және SMM маманын бір платформада біріктіреді. Бәрі бір нәтижеге жұмыс істейді: оқушы ҰБТ-дан жоғары балл алады.</p>
     <div class="cta">
       <a class="btn btn-gold" href="#contact" data-i18n="hero.cta1">Платформаны көрсетуді сұрау</a>
+      <a class="btn btn-ghost" href="https://birlink.asia/demo?lang=kk" data-demo data-i18n="hero.demo">Демо мектепке кіру</a>
       <a class="btn btn-ghost" href="#functions" data-i18n="hero.cta2">Функцияларды көру</a>
     </div>
 
@@ -685,7 +686,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
     'nav.problem': 'Проблема', 'nav.student': 'Ученику', 'nav.functions': 'Функции', 'nav.why': 'Почему мы', 'nav.pricing': 'Цена', 'nav.contact': 'Контакты', 'nav.login': 'Войти',
     'hero.h1': 'Одна цель, пять ролей',
     'hero.sub': 'BirLink объединяет ученика, родителя, учителя, администратора школы и SMM-специалиста на одной платформе. Все работают на один результат: ученик получает высокий балл на ЕНТ.',
-    'hero.cta1': 'Попросить показать платформу', 'hero.cta2': 'Посмотреть функции',
+    'hero.cta1': 'Попросить показать платформу', 'hero.demo': 'Войти в демо-школу', 'hero.cta2': 'Посмотреть функции',
     'goal': 'Высокий балл ученика на ЕНТ',
     'r.student': 'Ученик', 'r.parent': 'Родитель', 'r.teacher': 'Учитель', 'r.admin': 'Админ', 'r.admin.full': 'Администратор школы', 'r.smm.full': 'SMM-специалист',
     'p.student.does': 'Ставит цель, сдаёт тесты, исправляет ошибки. Вся подготовка в одном месте.',
@@ -806,6 +807,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
       items.forEach(function (t) { var li = document.createElement('li'); li.textContent = t; el.appendChild(li); });
     });
     document.documentElement.lang = lang;
+    document.querySelectorAll('[data-demo]').forEach(function (a) { a.href = 'https://birlink.asia/demo?lang=' + lang; });
     document.title = meta[lang].title;
     document.querySelector('meta[name=description]').content = meta[lang].desc;
     document.querySelectorAll('.lang button').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.lang === lang)); });
